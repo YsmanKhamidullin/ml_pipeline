@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/4431d75ca85945488d1b184a6920e858/artifacts
+end_time: 1767881316978
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 4431d75ca85945488d1b184a6920e858
+run_name: Decision Tree Classifier
+run_uuid: 4431d75ca85945488d1b184a6920e858
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767881316780
+status: 3
+tags: []
+user_id: nvbtds

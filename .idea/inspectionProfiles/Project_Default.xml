@@ -1,0 +1,37 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="requests" />
+          <option value="hpack" />
+          <option value="hyperframe" />
+          <option value="h2" />
+          <option value="h11" />
+          <option value="wheel" />
+          <option value="lxml" />
+          <option value="XlsxWriter" />
+          <option value="pytz" />
+          <option value="hstspreload" />
+          <option value="httpcore" />
+          <option value="certifi" />
+          <option value="chardet" />
+          <option value="rfc3986" />
+          <option value="sniffio" />
+          <option value="urllib3" />
+          <option value="numpy" />
+          <option value="pandas" />
+          <option value="python-dateutil" />
+          <option value="idna" />
+          <option value="six" />
+          <option value="click" />
+          <option value="translate" />
+          <option value="libretranslatepy" />
+          <option value="httpx" />
+          <option value="googletrans" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/c0924eee2d284e6e9a46e300d90f6f67/artifacts
+end_time: 1767881287329
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: c0924eee2d284e6e9a46e300d90f6f67
+run_name: Random Forest Classifier
+run_uuid: c0924eee2d284e6e9a46e300d90f6f67
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767881287144
+status: 3
+tags: []
+user_id: nvbtds

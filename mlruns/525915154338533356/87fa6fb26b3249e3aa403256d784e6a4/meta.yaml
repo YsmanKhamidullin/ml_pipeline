@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/87fa6fb26b3249e3aa403256d784e6a4/artifacts
+end_time: 1767882656705
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 87fa6fb26b3249e3aa403256d784e6a4
+run_name: K Neighbors Classifier
+run_uuid: 87fa6fb26b3249e3aa403256d784e6a4
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767882656523
+status: 3
+tags: []
+user_id: nvbtds

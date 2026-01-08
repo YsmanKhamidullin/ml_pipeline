@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Pipeline - A/B Testing Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: bold;
+        }
+        .btn-predict {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+        }
+        .btn-predict:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+        .badge-production {
+            background: #28a745;
+        }
+        .badge-staging {
+            background: #ffc107;
+            color: #000;
+        }
+        .traffic-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="text-white mb-2">
+                <i class="bi bi-graph-up-arrow"></i> ML Pipeline Dashboard
+            </h1>
+            <p class="text-white-50">A/B Testing с автоматическим роутингом моделей</p>
+        </div>
+
+        <!-- Health Status -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-heart-pulse"></i> Статус системы
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 stat-card">
+                        <div class="stat-label">Production Model</div>
+                        <div class="stat-value" id="prod-status">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 stat-card">
+                        <div class="stat-label">Staging Model</div>
+                        <div class="stat-value" id="staging-status">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 stat-card">
+                        <div class="stat-label">Traffic Split</div>
+                        <div class="traffic-display" id="traffic-split">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary mt-3" onclick="checkHealth()">
+                    <i class="bi bi-arrow-clockwise"></i> Обновить
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Prediction Panel -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-cpu"></i> Сделать предсказание
+                    </div>
+                    <div class="card-body">
+                        <form id="predict-form">
+                            <div class="mb-3">
+                                <label class="form-label">Sepal Length (см)</label>
+                                <input type="number" step="0.1" class="form-control" id="sepal-length" value="5.1" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sepal Width (см)</label>
+                                <input type="number" step="0.1" class="form-control" id="sepal-width" value="3.5" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Petal Length (см)</label>
+                                <input type="number" step="0.1" class="form-control" id="petal-length" value="1.4" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Petal Width (см)</label>
+                                <input type="number" step="0.1" class="form-control" id="petal-width" value="0.2" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">User ID (опционально)</label>
+                                <input type="number" class="form-control" id="user-id" placeholder="Оставьте пустым для случайного">
+                            </div>
+                            <button type="submit" class="btn btn-predict w-100">
+                                <i class="bi bi-play-circle"></i> Получить предсказание
+                            </button>
+                        </form>
+
+                        <div class="result-box" id="predict-result">
+                            <h6>Результат:</h6>
+                            <div id="predict-output"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Control Panel -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-sliders"></i> Управление трафиком
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Настройте распределение трафика между моделями</p>
+
+                        <form id="traffic-form">
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Production: <span id="prod-percent">70</span>% /
+                                    Staging: <span id="staging-percent">30</span>%
+                                </label>
+                                <input type="range" class="form-range" min="0" max="100" value="70"
+                                       id="traffic-slider" oninput="updateTrafficDisplay()">
+                            </div>
+                            <button type="submit" class="btn btn-predict w-100">
+                                <i class="bi bi-arrow-repeat"></i> Применить изменения
+                            </button>
+                        </form>
+
+                        <div class="result-box" id="traffic-result">
+                            <div id="traffic-output"></div>
+                        </div>
+
+                        <hr>
+
+                        <h6 class="mb-3">Быстрые настройки:</h6>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="setTraffic(1.0)">
+                                100% Production
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="setTraffic(0.8)">
+                                80/20 (Production/Staging)
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="setTraffic(0.5)">
+                                50/50 (A/B тест)
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="setTraffic(0.0)">
+                                100% Staging
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart"></i> Статистика предсказаний
+            </div>
+            <div class="card-body">
+                <div class="row" id="stats-display">
+                    <div class="col-md-3 stat-card">
+                        <div class="stat-label">Всего предсказаний</div>
+                        <div class="stat-value" id="total-predictions">-</div>
+                    </div>
+                    <div class="col-md-3 stat-card">
+                        <div class="stat-label">Production</div>
+                        <div class="stat-value" id="prod-predictions">-</div>
+                    </div>
+                    <div class="col-md-3 stat-card">
+                        <div class="stat-label">Staging</div>
+                        <div class="stat-value" id="staging-predictions">-</div>
+                    </div>
+                    <div class="col-md-3 stat-card">
+                        <div class="stat-label">Текущий Split</div>
+                        <div class="stat-value" id="current-split">-</div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary mt-3" onclick="getStats()">
+                    <i class="bi bi-arrow-clockwise"></i> Обновить статистику
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load health status on page load
+        window.onload = function() {
+            checkHealth();
+            getStats();
+        };
+
+        // Check health status
+        async function checkHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+
+                document.getElementById('prod-status').innerHTML =
+                    data.models.production === 'loaded'
+                    ? '<i class="bi bi-check-circle-fill text-success"></i>'
+                    : '<i class="bi bi-x-circle-fill text-danger"></i>';
+
+                document.getElementById('staging-status').innerHTML =
+                    data.models.staging === 'loaded'
+                    ? '<i class="bi bi-check-circle-fill text-success"></i>'
+                    : '<i class="bi bi-x-circle-fill text-danger"></i>';
+
+                document.getElementById('traffic-split').textContent =
+                    Math.round(data.traffic_split * 100) + '/' + Math.round((1 - data.traffic_split) * 100);
+
+                document.getElementById('traffic-slider').value = data.traffic_split * 100;
+                updateTrafficDisplay();
+            } catch (error) {
+                console.error('Health check failed:', error);
+            }
+        }
+
+        // Make prediction
+        document.getElementById('predict-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const features = [
+                parseFloat(document.getElementById('sepal-length').value),
+                parseFloat(document.getElementById('sepal-width').value),
+                parseFloat(document.getElementById('petal-length').value),
+                parseFloat(document.getElementById('petal-width').value)
+            ];
+
+            const userId = document.getElementById('user-id').value;
+            const payload = { features: features };
+            if (userId) payload.user_id = parseInt(userId);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                const resultBox = document.getElementById('predict-result');
+                const output = document.getElementById('predict-output');
+
+                if (data.error) {
+                    output.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                } else {
+                    const badge = data.model_version === 'Production'
+                        ? 'badge-production'
+                        : 'badge-staging';
+                    output.innerHTML = `
+                        <p><strong>Класс Iris:</strong> ${data.prediction}</p>
+                        <p><strong>Модель:</strong> <span class="badge ${badge}">${data.model_version}</span></p>
+                        <p><strong>Время:</strong> ${data.timestamp}</p>
+                    `;
+                }
+
+                resultBox.style.display = 'block';
+                getStats(); // Update statistics
+            } catch (error) {
+                document.getElementById('predict-output').innerHTML =
+                    `<div class="alert alert-danger">Ошибка: ${error.message}</div>`;
+                document.getElementById('predict-result').style.display = 'block';
+            }
+        });
+
+        // Update traffic split
+        document.getElementById('traffic-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const split = parseFloat(document.getElementById('traffic-slider').value) / 100;
+
+            try {
+                const response = await fetch('/set_traffic', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ split: split })
+                });
+
+                const data = await response.json();
+                const resultBox = document.getElementById('traffic-result');
+                const output = document.getElementById('traffic-output');
+
+                if (data.error) {
+                    output.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                } else {
+                    output.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> ${data.message}
+                        </div>
+                    `;
+                    checkHealth(); // Update health display
+                }
+
+                resultBox.style.display = 'block';
+                setTimeout(() => { resultBox.style.display = 'none'; }, 3000);
+            } catch (error) {
+                console.error('Traffic update failed:', error);
+            }
+        });
+
+        // Update traffic display
+        function updateTrafficDisplay() {
+            const value = document.getElementById('traffic-slider').value;
+            document.getElementById('prod-percent').textContent = value;
+            document.getElementById('staging-percent').textContent = 100 - value;
+        }
+
+        // Set traffic to specific value
+        function setTraffic(split) {
+            document.getElementById('traffic-slider').value = split * 100;
+            updateTrafficDisplay();
+            document.getElementById('traffic-form').dispatchEvent(new Event('submit'));
+        }
+
+        // Get statistics
+        async function getStats() {
+            try {
+                const response = await fetch('/stats');
+                const data = await response.json();
+
+                if (data.total_predictions === 0) {
+                    document.getElementById('total-predictions').textContent = '0';
+                    document.getElementById('prod-predictions').textContent = '0';
+                    document.getElementById('staging-predictions').textContent = '0';
+                    document.getElementById('current-split').textContent = '-';
+                } else {
+                    document.getElementById('total-predictions').textContent = data.total_predictions;
+                    document.getElementById('prod-predictions').textContent = data.production_predictions;
+                    document.getElementById('staging-predictions').textContent = data.staging_predictions;
+                    document.getElementById('current-split').textContent =
+                        Math.round(data.production_ratio * 100) + '/' +
+                        Math.round(data.staging_ratio * 100);
+                }
+            } catch (error) {
+                console.error('Stats fetch failed:', error);
+            }
+        }
+    </script>
+</body>
+</html>

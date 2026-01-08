@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/a39f33e7211d496d8dce8d929b5b3e29/artifacts
+end_time: 1767883321597
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: a39f33e7211d496d8dce8d929b5b3e29
+run_name: Light Gradient Boosting Machine
+run_uuid: a39f33e7211d496d8dce8d929b5b3e29
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767883321392
+status: 3
+tags: []
+user_id: nvbtds

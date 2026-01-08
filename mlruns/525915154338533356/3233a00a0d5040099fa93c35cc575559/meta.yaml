@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/3233a00a0d5040099fa93c35cc575559/artifacts
+end_time: 1767883324301
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 3233a00a0d5040099fa93c35cc575559
+run_name: Session Initialized 086a
+run_uuid: 3233a00a0d5040099fa93c35cc575559
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767883306697
+status: 3
+tags: []
+user_id: nvbtds

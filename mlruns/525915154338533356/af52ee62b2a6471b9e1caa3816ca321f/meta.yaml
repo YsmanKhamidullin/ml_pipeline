@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/af52ee62b2a6471b9e1caa3816ca321f/artifacts
+end_time: 1767882655281
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: af52ee62b2a6471b9e1caa3816ca321f
+run_name: Naive Bayes
+run_uuid: af52ee62b2a6471b9e1caa3816ca321f
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767882655044
+status: 3
+tags: []
+user_id: nvbtds

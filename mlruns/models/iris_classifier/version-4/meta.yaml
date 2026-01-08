@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1767883405601
+current_stage: Production
+description: ''
+last_updated_timestamp: 1767883406528
+name: iris_classifier
+run_id: e4faf866b14f4426b3ce202e5d764f75
+run_link: ''
+source: mlflow-artifacts:/525915154338533356/e4faf866b14f4426b3ce202e5d764f75/artifacts/model
+status: READY
+status_message: null
+storage_location: mlflow-artifacts:/525915154338533356/e4faf866b14f4426b3ce202e5d764f75/artifacts/model
+user_id: null
+version: 4

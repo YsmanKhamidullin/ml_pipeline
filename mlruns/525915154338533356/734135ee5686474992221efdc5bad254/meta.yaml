@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/734135ee5686474992221efdc5bad254/artifacts
+end_time: 1767881285573
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 734135ee5686474992221efdc5bad254
+run_name: Quadratic Discriminant Analysis
+run_uuid: 734135ee5686474992221efdc5bad254
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767881284882
+status: 3
+tags: []
+user_id: nvbtds

@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/e20b9499f2324046814d9caf1026904e/artifacts
+end_time: 1767883322701
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: e20b9499f2324046814d9caf1026904e
+run_name: Dummy Classifier
+run_uuid: e20b9499f2324046814d9caf1026904e
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767883322519
+status: 3
+tags: []
+user_id: nvbtds

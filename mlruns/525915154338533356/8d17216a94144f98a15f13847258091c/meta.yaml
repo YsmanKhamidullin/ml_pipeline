@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/8d17216a94144f98a15f13847258091c/artifacts
+end_time: 1767883319921
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 8d17216a94144f98a15f13847258091c
+run_name: Extra Trees Classifier
+run_uuid: 8d17216a94144f98a15f13847258091c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767883319725
+status: 3
+tags: []
+user_id: nvbtds

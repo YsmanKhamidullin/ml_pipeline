@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/27ae65543d3a435cbe2e4eae242acb03/artifacts
+end_time: 1767883320470
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 27ae65543d3a435cbe2e4eae242acb03
+run_name: Ada Boost Classifier
+run_uuid: 27ae65543d3a435cbe2e4eae242acb03
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767883320285
+status: 3
+tags: []
+user_id: nvbtds

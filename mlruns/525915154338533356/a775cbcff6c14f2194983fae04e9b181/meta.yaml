@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/a775cbcff6c14f2194983fae04e9b181/artifacts
+end_time: 1767881425702
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: a775cbcff6c14f2194983fae04e9b181
+run_name: Ridge Classifier
+run_uuid: a775cbcff6c14f2194983fae04e9b181
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767881425518
+status: 3
+tags: []
+user_id: nvbtds

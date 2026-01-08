@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/13b787a9f2604f18aae658bd69700cc3/artifacts
+end_time: 1767882700145
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 13b787a9f2604f18aae658bd69700cc3
+run_name: SVM - Linear Kernel
+run_uuid: 13b787a9f2604f18aae658bd69700cc3
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767882699946
+status: 3
+tags: []
+user_id: nvbtds

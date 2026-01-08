@@ -1,0 +1,15 @@
+artifact_uri: mlflow-artifacts:/525915154338533356/7433cb2192cd460a80e29b8cb04e2a1a/artifacts
+end_time: 1767881314847
+entry_point_name: ''
+experiment_id: '525915154338533356'
+lifecycle_stage: active
+run_id: 7433cb2192cd460a80e29b8cb04e2a1a
+run_name: Linear Discriminant Analysis
+run_uuid: 7433cb2192cd460a80e29b8cb04e2a1a
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767881314658
+status: 3
+tags: []
+user_id: nvbtds
